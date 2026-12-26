@@ -17,6 +17,8 @@ This project wraps [https://islandheatmusicgroup.com](https://islandheatmusicgro
 
 The workflow uses a `macos-15` runner, installs XcodeGen, generates `IslandHeat.xcodeproj`, builds Release for `iphoneos` with code signing turned off, and zips `Payload/IslandHeat.app` into `IslandHeatMusicGroup.ipa`.
 
+If a run is cancelled before any step starts, GitHub did not assign a hosted Mac runner. Re-run **Build Island Heat IPA** from the Actions tab.
+
 ## Sign and install
 
 The IPA is unsigned, so it will not install until you sign it with your Apple ID or certificate.
