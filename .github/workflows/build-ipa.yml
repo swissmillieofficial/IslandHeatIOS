@@ -11,14 +11,20 @@ on:
 
 jobs:
   build:
-    runs-on: macos-15
+    # macos-15 arm64 jobs were cancelled twice without a runner.
+    # macos-15-intel is still macOS 15 and defaults to Xcode 16.4.
+    runs-on: macos-15-intel
     steps:
       - name: Check out project
         uses: actions/checkout@v4
 
       - name: Select Xcode 16.4
         run: |
-          sudo xcode-select -s /Applications/Xcode_16.4.app
+          if [ -d /Applications/Xcode_16.4.app ]; then
+            sudo xcode-select -s /Applications/Xcode_16.4.app
+          else
+            sudo xcode-select -s /Applications/Xcode.app
+          fi
           xcodebuild -version
           xcrun --sdk iphoneos --show-sdk-version
 

@@ -15,7 +15,7 @@ This project wraps [https://islandheatmusicgroup.com](https://islandheatmusicgro
 4. Select **Build Island Heat IPA**, then **Run workflow** on the `main` branch. A push to `main`, and a pull request targeting `main`, also start the build.
 5. When the run finishes, open it and download the **IslandHeatMusicGroup.ipa** artifact. Unzip the artifact if GitHub wraps it, and keep `IslandHeatMusicGroup.ipa`.
 
-The workflow uses a `macos-15` runner, installs XcodeGen, generates `IslandHeat.xcodeproj`, builds Release for `iphoneos` with code signing turned off, and zips `Payload/IslandHeat.app` into `IslandHeatMusicGroup.ipa`.
+The workflow uses a `macos-15-intel` runner with Xcode 16.4, installs XcodeGen, generates `IslandHeat.xcodeproj`, builds Release for `iphoneos` with code signing turned off, and zips `Payload/IslandHeat.app` into `IslandHeatMusicGroup.ipa`. The Intel macOS 15 runner is used because GitHub often cannot assign the arm64 `macos-15` label.
 
 If a run is cancelled before any step starts, GitHub did not assign a hosted Mac runner. Re-run **Build Island Heat IPA** from the Actions tab.
 
